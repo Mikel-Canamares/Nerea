@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SerenaMente | Psicología Integrativa con Nerea Cañamares</title>
+    <meta name="description" content="Espacio seguro de psicología integrativa. Terapia online y presencial para ansiedad, autoestima, gestión emocional y crecimiento personal.">
+    <meta name="keywords" content="psicología, terapia online, ansiedad, autoestima, Madrid, Nerea Cañamares">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="SerenaMente | Psicología Integrativa">
+    <meta property="og:description" content="A veces, el ruido de fuera nos impide escuchar lo que llevamos dentro">
+    <meta property="og:type" content="website">
+
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+
+    <!-- GSAP + ScrollTrigger (mantenido para otras animaciones) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis Smooth Scroll (para scroll ultra fluido) -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#7A9A85",
+                        secondary: "#C59D82",
+                        tertiary: "#E8E4DE",
+                        "background-light": "#FDFCF8",
+                        "background-dark": "#1F1E1B",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#2A2826",
+                        "text-main-light": "#4A4A4A",
+                        "text-main-dark": "#E5E5E5",
+                    },
+                    fontFamily: {
+                        display: ["'Playfair Display'", "serif"],
+                        body: ["'Lato'", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseSlow: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.5' },
+                        }
+                    }
+                },
+            },
+        };
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- Preload video -->
+    <link rel="preload" href="video/videoArreglado.mp4" as="video" type="video/mp4">
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark font-body transition-colors duration-300 antialiased selection:bg-secondary selection:text-white">
+
+    <!-- NAVIGATION -->
+    <nav id="main-nav" class="fixed w-full z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-stone-200/50 dark:border-stone-700/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <span class="material-icons-outlined text-primary text-4xl group-hover:rotate-12 transition-transform duration-500">spa</span>
+                    <div class="flex flex-col">
+                        <span class="font-display text-2xl font-semibold text-secondary dark:text-secondary leading-none">SerenaMente</span>
+                        <span class="text-xs tracking-widest text-stone-500 dark:text-stone-400 uppercase">Psicología Integrativa</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-primary font-semibold" aria-current="page">INICIO</a>
+                    <a href="servicios.html" class="nav-link">SERVICIOS</a>
+                    <a href="sobre-mi.html" class="nav-link">SOBRE MÍ</a>
+                    <a href="tarifas.html" class="nav-link">TARIFAS</a>
+                    <a href="contacto.html" class="nav-link">CONTACTO</a>
+                    <a href="contacto.html" class="btn-primary">
+                        <span class="material-icons-outlined text-sm">calendar_today</span>
+                        Reservar mi cita
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Abrir menú" aria-expanded="false">
+                    <span class="material-icons-outlined text-3xl text-stone-700 dark:text-stone-300">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-surface-dark border-t border-stone-200 dark:border-stone-700">
+            <div class="px-4 py-6 space-y-4">
+                <a href="index.html" class="block py-2 text-stone-700 dark:text-stone-300 hover:text-primary font-semibold">INICIO</a>
+                <a href="servicios.html" class="block py-2 text-stone-700 dark:text-stone-300 hover:text-primary">SERVICIOS</a>
+                <a href="sobre-mi.html" class="block py-2 text-stone-700 dark:text-stone-300 hover:text-primary">SOBRE MÍ</a>
+                <a href="tarifas.html" class="block py-2 text-stone-700 dark:text-stone-300 hover:text-primary">TARIFAS</a>
+                <a href="contacto.html" class="block py-2 text-stone-700 dark:text-stone-300 hover:text-primary">CONTACTO</a>
+                <a href="contacto.html" class="block w-full text-center px-6 py-3 bg-primary text-white rounded-full mt-4 hover:bg-primary/90 transition-colors">
+                    Reservar mi cita
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- AUTOPLAY VIDEO HERO SECTION (sin scroll, reproducción automática una sola vez) -->
+    <section id="video-hero" class="relative leading-none mb-0">
+        <!-- Contenedor del video -->
+        <div id="video-container" class="relative w-full block mb-0">
+            <!-- Video element con autoplay (sin loop) -->
+            <video
+                id="hero-video"
+                class="absolute inset-0 w-full h-full object-cover"
+                style="transform: translateY(-8%);"
+                playsinline
+                webkit-playsinline
+                preload="auto"
+                muted
+                autoplay
+                aria-label="Video de bienvenida decorativo"
+                role="presentation">
+                <source src="video/videoArreglado.mp4" type="video/mp4">
+                Tu navegador no soporta el video HTML5.
+            </video>
+
+            <!-- Gradient overlay for better text readability -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-transparent pointer-events-none z-10"></div>
+
+            <!-- Loading overlay -->
+            <div id="video-loading" class="absolute inset-0 bg-background-light flex items-center justify-center transition-opacity duration-500 z-20">
+                <div class="text-center">
+                    <span class="material-icons-outlined text-6xl text-primary animate-pulse-slow">spa</span>
+                    <p class="mt-4 text-stone-600 text-sm">Cargando experiencia...</p>
+                </div>
+            </div>
+
+            <!-- Hero text (permanece visible sobre el video) -->
+            <div class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
+                <div id="hero-text" class="text-center px-6 max-w-4xl">
+                    <h1 class="font-display text-5xl md:text-7xl text-white mb-6 drop-shadow-2xl leading-tight">
+                        <span class="italic font-light">A veces, el ruido de fuera...</span><br>
+                        <span class="font-normal">nos impide escuchar</span><br>
+                        <span class="text-secondary">lo que llevamos dentro.</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-white/90 drop-shadow-lg font-light mt-6">
+                        Un espacio seguro donde reencontrarte contigo misma.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ESPECIALIDADES SECTION -->
+    <section id="especialidades" class="pt-8 pb-12 mt-0 bg-white dark:bg-surface-dark transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal-on-scroll">
+                <span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">Mis Áreas de Enfoque</span>
+                <h2 class="font-display text-3xl md:text-5xl text-stone-800 dark:text-stone-100 mb-6">¿En qué puedo ayudarte?</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1: Ansiedad -->
+                <div class="card group bg-background-light dark:bg-background-dark p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 dark:border-stone-800 reveal-on-scroll hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-primary/20 text-primary rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                        <span class="material-icons-outlined text-3xl">waves</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-stone-800 dark:text-white mb-4">Ansiedad y Estrés</h3>
+                    <p class="text-stone-600 dark:text-stone-400 leading-relaxed text-sm">
+                        Recupera la calma y aprende a gestionar el estrés y los pensamientos intrusivos. Transforma el miedo en paz mental.
+                    </p>
+                </div>
+
+                <!-- Card 2: Autoestima -->
+                <div class="card group bg-background-light dark:bg-background-dark p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 dark:border-stone-800 reveal-on-scroll hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-secondary/20 text-secondary rounded-full flex items-center justify-center mb-6 group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
+                        <span class="material-icons-outlined text-3xl">favorite_border</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-stone-800 dark:text-white mb-4">Autoestima</h3>
+                    <p class="text-stone-600 dark:text-stone-400 leading-relaxed text-sm">
+                        Reconecta con tu valor propio. Trabaja en la aceptación y el amor propio para construir una relación sólida contigo misma.
+                    </p>
+                </div>
+
+                <!-- Card 3: Gestión Emocional -->
+                <div class="card group bg-background-light dark:bg-background-dark p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 dark:border-stone-800 reveal-on-scroll hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-primary/20 text-primary rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                        <span class="material-icons-outlined text-3xl">cloud_queue</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-stone-800 dark:text-white mb-4">Gestión Emocional</h3>
+                    <p class="text-stone-600 dark:text-stone-400 leading-relaxed text-sm">
+                        Aprende a identificar, comprender y regular tus emociones para que sean tus aliadas, no tus enemigas.
+                    </p>
+                </div>
+
+                <!-- Card 4: Crecimiento -->
+                <div class="card group bg-background-light dark:bg-background-dark p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 dark:border-stone-800 reveal-on-scroll hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-secondary/20 text-secondary rounded-full flex items-center justify-center mb-6 group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
+                        <span class="material-icons-outlined text-3xl">spa</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-stone-800 dark:text-white mb-4">Crecimiento Personal</h3>
+                    <p class="text-stone-600 dark:text-stone-400 leading-relaxed text-sm">
+                        Desbloquea tu potencial y avanza hacia tus objetivos vitales con herramientas prácticas y acompañamiento cercano.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE MÍ SECTION -->
+    <section id="sobre-mi" class="py-24 bg-background-light dark:bg-background-dark overflow-hidden relative">
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-stone-100 dark:bg-stone-800/30 skew-x-12 transform origin-top-right -z-10 hidden lg:block"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+
+                <!-- Imagen -->
+                <div class="w-full lg:w-1/2 reveal-on-scroll">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-primary/20 rounded-[2rem] transform rotate-3 scale-105 transition-transform duration-500"></div>
+                        <img
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMdHW0MXPiCydkQYWXL_ZZr6x-jN883TfIP3fXHGHDL8g9Xw1K5wJX8RVbTb28o0XrApuGEskNKn7Ca3uOTPnEpmeg0qRB4NMQv_2MXELuf-DP08RkhX-MBb8F99myqG9Ugt8MQ3D7R5zp0mEXNtyxv3xWA3H9hrSNENMBEdT_cj2LnsKpNZE4yH82N6xzuO696rzuzJ46hBhMtcMomCwPFTHJE5TbFTANamGFCudz1DMyhs0FUZY8tLRixvpslnmjQ2SQXOYBfOc"
+                            alt="Retrato de Nerea Cañamares, psicóloga sanitaria"
+                            class="relative rounded-[2rem] shadow-2xl w-full h-[500px] object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500">
+
+                        <!-- Quote flotante -->
+                        <div class="absolute -bottom-6 -right-6 bg-white dark:bg-surface-dark p-6 rounded-xl shadow-lg max-w-xs border-l-4 border-secondary hidden sm:block">
+                            <p class="font-display italic text-lg text-stone-800 dark:text-stone-200">"El primer paso para sanar es ser escuchado."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido -->
+                <div class="w-full lg:w-1/2 reveal-on-scroll">
+                    <span class="text-secondary font-bold tracking-widest text-xs uppercase mb-2 block">Psicóloga Sanitaria</span>
+                    <h2 class="font-display text-4xl md:text-5xl text-stone-800 dark:text-stone-100 mb-8 leading-tight">
+                        Hola, soy Nerea.<br>
+                        <span class="text-primary italic">Y aquí, tú eres lo importante.</span>
+                    </h2>
+
+                    <div class="space-y-6 text-stone-600 dark:text-stone-300 text-lg leading-relaxed">
+                        <p>
+                            Entiendo que dar el paso de pedir ayuda no siempre es fácil. Mi objetivo es ofrecerte un refugio seguro, libre de juicios, donde podamos desenredar juntas esos nudos que a veces la vida nos pone en el camino.
+                        </p>
+                        <p>
+                            En <strong>SerenaMente</strong>, combino la psicología basada en la evidencia con un enfoque profundamente humano y cálido. Creo que la terapia no es solo "curar", sino aprender a navegar tus propias aguas con mayor confianza y serenidad.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 text-stone-700 dark:text-stone-300">
+                            <span class="material-icons-outlined text-primary">verified</span>
+                            <span>Col. Nº M-XXXXX</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-stone-700 dark:text-stone-300">
+                            <span class="material-icons-outlined text-primary">verified</span>
+                            <span>Terapia Online y Presencial</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <a href="sobre-mi.html" class="text-secondary hover:text-primary font-bold border-b-2 border-secondary hover:border-primary transition-colors pb-1 inline-flex items-center gap-2">
+                            Conoce más sobre mi trayectoria
+                            <span class="material-icons-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESO SECTION -->
+    <section id="proceso" class="py-24 bg-surface-light dark:bg-surface-dark transition-colors duration-300 border-t border-stone-100 dark:border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 reveal-on-scroll">
+                <h2 class="font-display text-3xl md:text-5xl text-stone-800 dark:text-stone-100 mb-6">¿Cómo empezamos?</h2>
+                <p class="text-stone-600 dark:text-stone-400 max-w-2xl mx-auto text-lg">Un proceso sencillo y transparente, diseñado para tu comodidad.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+                <!-- Línea conectora (solo desktop) -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+
+                <!-- Paso 1 -->
+                <div class="relative text-center reveal-on-scroll group">
+                    <div class="w-24 h-24 bg-white dark:bg-background-dark border-4 border-primary rounded-full flex items-center justify-center mx-auto mb-8 relative z-10 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                        <span class="font-display text-4xl text-primary font-bold">1</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-stone-800 dark:text-stone-100 mb-3">Reserva</h3>
+                    <p class="text-stone-600 dark:text-stone-400 px-4">
+                        Elige el horario que mejor se adapte a ti a través de mi agenda online. Sin llamadas, a tu ritmo.
+                    </p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="relative text-center reveal-on-scroll group">
+                    <div class="w-24 h-24 bg-white dark:bg-background-dark border-4 border-secondary rounded-full flex items-center justify-center mx-auto mb-8 relative z-10 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                        <span class="font-display text-4xl text-secondary font-bold">2</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-stone-800 dark:text-stone-100 mb-3">Nos conocemos</h3>
+                    <p class="text-stone-600 dark:text-stone-400 px-4">
+                        En la primera sesión evaluaremos tu situación y estableceremos juntas los objetivos terapéuticos.
+                    </p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="relative text-center reveal-on-scroll group">
+                    <div class="w-24 h-24 bg-white dark:bg-background-dark border-4 border-primary rounded-full flex items-center justify-center mx-auto mb-8 relative z-10 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                        <span class="font-display text-4xl text-primary font-bold">3</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-stone-800 dark:text-stone-100 mb-3">Caminamos juntas</h3>
+                    <p class="text-stone-600 dark:text-stone-400 px-4">
+                        Trabajaremos sesión a sesión con herramientas prácticas para construir el bienestar que mereces.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS SECTION -->
+    <section id="testimonios" class="py-24 bg-tertiary/30 dark:bg-stone-800 transition-colors duration-300 relative overflow-hidden">
+        <!-- Blobs decorativos -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-white/40 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="font-display text-3xl md:text-5xl text-stone-800 dark:text-stone-100 mb-6">Voces Anónimas</h2>
+                <div class="w-16 h-1 bg-secondary mx-auto rounded-full mb-6"></div>
+                <p class="text-stone-600 dark:text-stone-400 max-w-2xl mx-auto text-lg italic">
+                    "Historias de cambio y superación, respetando siempre la privacidad de cada proceso."
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white dark:bg-surface-dark p-10 rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 reveal-on-scroll hover:shadow-lg transition-all duration-300">
+                    <div class="text-secondary mb-6">
+                        <span class="material-icons-outlined text-4xl opacity-50">format_quote</span>
+                    </div>
+                    <p class="text-stone-600 dark:text-stone-300 mb-8 leading-relaxed italic">
+                        "Llegué con mucha ansiedad y sin entender qué me pasaba. Nerea me ha dado las herramientas para entenderme y tratarme con más cariño. Por fin siento que controlo mi vida."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-tertiary rounded-full flex items-center justify-center text-stone-600">
+                            <span class="material-icons-outlined text-sm">person</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-stone-800 dark:text-stone-200">Paciente anónimo</p>
+                            <p class="text-xs text-stone-500">Ansiedad y Estrés</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white dark:bg-surface-dark p-10 rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 reveal-on-scroll hover:shadow-lg transition-all duration-300">
+                    <div class="text-primary mb-6">
+                        <span class="material-icons-outlined text-4xl opacity-50">format_quote</span>
+                    </div>
+                    <p class="text-stone-600 dark:text-stone-300 mb-8 leading-relaxed italic">
+                        "Un espacio de paz en mi semana. Me he sentido escuchada desde el primer momento, sin juicios. He aprendido a poner límites y a valorarme como merezco."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-primary/30 rounded-full flex items-center justify-center text-stone-600">
+                            <span class="material-icons-outlined text-sm">person</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-stone-800 dark:text-stone-200">Paciente anónimo</p>
+                            <p class="text-xs text-stone-500">Autoestima</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white dark:bg-surface-dark p-10 rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 reveal-on-scroll hover:shadow-lg transition-all duration-300">
+                    <div class="text-secondary mb-6">
+                        <span class="material-icons-outlined text-4xl opacity-50">format_quote</span>
+                    </div>
+                    <p class="text-stone-600 dark:text-stone-300 mb-8 leading-relaxed italic">
+                        "Gracias al proceso terapéutico he podido gestionar emociones que tenía bloqueadas desde hace años. La calidez de Nerea hace que todo sea mucho más fácil."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-tertiary rounded-full flex items-center justify-center text-stone-600">
+                            <span class="material-icons-outlined text-sm">person</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-stone-800 dark:text-stone-200">Paciente anónimo</p>
+                            <p class="text-xs text-stone-500">Gestión Emocional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-24 bg-gradient-to-br from-primary/20 to-secondary/20 dark:from-primary/10 dark:to-secondary/10">
+        <div class="max-w-4xl mx-auto px-4 text-center reveal-on-scroll">
+            <span class="material-icons-outlined text-5xl text-secondary mb-6 inline-block">psychology_alt</span>
+            <h2 class="font-display text-4xl md:text-5xl text-stone-800 dark:text-stone-100 mb-6">
+                ¿Lista para dar el primer paso?
+            </h2>
+            <p class="text-xl text-stone-600 dark:text-stone-400 mb-10">
+                El camino hacia el bienestar emocional comienza con una decisión. Reserva tu primera sesión y comienza tu proceso de transformación.
+            </p>
+            <a href="tarifas.html" class="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-white text-lg px-10 py-4 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                Ver tarifas y reservar
+                <span class="material-icons-outlined ml-2">calendar_today</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-24 bg-background-light dark:bg-background-dark transition-colors duration-300">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="font-display text-3xl md:text-5xl text-stone-800 dark:text-stone-100 mb-6">Preguntas Frecuentes</h2>
+                <p class="text-stone-600 dark:text-stone-400 max-w-2xl mx-auto text-lg">
+                    Resuelvo algunas de las dudas más habituales antes de empezar.
+                </p>
+            </div>
+
+            <div class="space-y-6 reveal-on-scroll">
+                <!-- FAQ 1 -->
+                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
+                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
+                        <span>¿Cuánto dura cada sesión?</span>
+                        <span class="w-8 h-8 rounded-full bg-tertiary/30 flex items-center justify-center transition-transform duration-300 group-open:rotate-180 text-stone-600">
+                            <span class="material-icons-outlined">expand_more</span>
+                        </span>
+                    </summary>
+                    <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-primary/30">
+                        <p>Las sesiones tienen una duración aproximada de 55-60 minutos. Este tiempo está dedicado exclusivamente a ti, para trabajar en los objetivos que hayamos establecido y proporcionarte las herramientas necesarias.</p>
+                    </div>
+                </details>
+
+                <!-- FAQ 2 -->
+                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
+                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
+                        <span>¿Es mejor la terapia online o presencial?</span>
+                        <span class="w-8 h-8 rounded-full bg-tertiary/30 flex items-center justify-center transition-transform duration-300 group-open:rotate-180 text-stone-600">
+                            <span class="material-icons-outlined">expand_more</span>
+                        </span>
+                    </summary>
+                    <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-primary/30">
+                        <p>Ambas modalidades son igual de efectivas. La elección depende de tus preferencias y circunstancias. La terapia online ofrece mayor flexibilidad de horarios y comodidad, mientras que la presencial permite un contacto más directo en consulta.</p>
+                    </div>
+                </details>
+
+                <!-- FAQ 3 -->
+                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
+                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
+                        <span>¿Con qué frecuencia debo asistir?</span>
+                        <span class="w-8 h-8 rounded-full bg-tertiary/30 flex items-center justify-center transition-transform duration-300 group-open:rotate-180 text-stone-600">
+                            <span class="material-icons-outlined">expand_more</span>
+                        </span>
+                    </summary>
+                    <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-primary/30">
+                        <p>Generalmente, al inicio del proceso se recomienda una frecuencia semanal o quincenal para asentar las bases del trabajo terapéutico. A medida que avancemos y te sientas mejor, espaciaremos las sesiones.</p>
+                    </div>
+                </details>
+
+                <!-- FAQ 4 -->
+                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
+                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
+                        <span>¿Cómo sé si necesito ir al psicólogo?</span>
+                        <span class="w-8 h-8 rounded-full bg-tertiary/30 flex items-center justify-center transition-transform duration-300 group-open:rotate-180 text-stone-600">
+                            <span class="material-icons-outlined">expand_more</span>
+                        </span>
+                    </summary>
+                    <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-primary/30">
+                        <p>Si sientes que tus emociones te desbordan, que hay situaciones que se repiten y no sabes cómo gestionar, o simplemente quieres conocerte mejor y crecer personalmente, la terapia es para ti. No hace falta estar "mal" para querer estar mejor.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="mt-16 text-center reveal-on-scroll">
+                <a href="contacto.html" class="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-white text-lg px-10 py-4 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                    Tengo más preguntas
+                    <span class="material-icons-outlined ml-2 text-xl">mail_outline</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacto" class="bg-surface-light dark:bg-stone-900 border-t border-stone-100 dark:border-stone-800 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+
+                <!-- Branding -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="material-icons-outlined text-primary text-3xl">spa</span>
+                        <span class="font-display text-2xl font-bold text-stone-800 dark:text-stone-200">SerenaMente</span>
+                    </div>
+                    <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed mb-6">
+                        Psicología integrativa para volver a conectar con tu esencia. Un espacio seguro, confidencial y adaptado a tus necesidades.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-tertiary/30 dark:bg-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-400 hover:bg-primary hover:text-white transition-all duration-300" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-tertiary/30 dark:bg-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-400 hover:bg-primary hover:text-white transition-all duration-300" aria-label="LinkedIn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa del Sitio -->
+                <div>
+                    <h4 class="font-bold text-stone-800 dark:text-stone-200 mb-6 uppercase text-sm tracking-wider text-primary">Mapa del Sitio</h4>
+                    <ul class="space-y-3 text-sm text-stone-600 dark:text-stone-400">
+                        <li><a href="index.html" class="hover:text-primary transition-colors flex items-center gap-2"><span class="material-icons-outlined text-xs">chevron_right</span>Inicio</a></li>
+                        <li><a href="servicios.html" class="hover:text-primary transition-colors flex items-center gap-2"><span class="material-icons-outlined text-xs">chevron_right</span>Servicios</a></li>
+                        <li><a href="sobre-mi.html" class="hover:text-primary transition-colors flex items-center gap-2"><span class="material-icons-outlined text-xs">chevron_right</span>Sobre Mí</a></li>
+                        <li><a href="tarifas.html" class="hover:text-primary transition-colors flex items-center gap-2"><span class="material-icons-outlined text-xs">chevron_right</span>Tarifas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-bold text-stone-800 dark:text-stone-200 mb-6 uppercase text-sm tracking-wider text-primary">Legal</h4>
+                    <ul class="space-y-3 text-sm text-stone-600 dark:text-stone-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">Aviso Legal</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Política de Cookies</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contacto -->
+                <div>
+                    <h4 class="font-bold text-stone-800 dark:text-stone-200 mb-6 uppercase text-sm tracking-wider text-primary">Contacto</h4>
+                    <ul class="space-y-4 text-sm text-stone-600 dark:text-stone-400">
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-8 h-8 rounded-full bg-tertiary/30 flex-shrink-0 flex items-center justify-center text-stone-600">
+                                <span class="material-icons-outlined text-sm">email</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-stone-400 mb-0.5">Escríbeme</span>
+                                <a href="mailto:hola@serenamente.com" class="hover:text-primary transition-colors">hola@serenamente.com</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-8 h-8 rounded-full bg-tertiary/30 flex-shrink-0 flex items-center justify-center text-stone-600">
+                                <span class="material-icons-outlined text-sm">phone</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-stone-400 mb-0.5">Llámame</span>
+                                <a href="tel:+34600000000" class="hover:text-primary transition-colors">+34 600 00 00 00</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-8 h-8 rounded-full bg-tertiary/30 flex-shrink-0 flex items-center justify-center text-stone-600">
+                                <span class="material-icons-outlined text-sm">location_on</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-stone-400 mb-0.5">Madrid, España</span>
+                                <span>Terapia Online y Presencial</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-stone-200 dark:border-stone-700 pt-8 text-center">
+                <p class="text-xs text-stone-500 dark:text-stone-500">
+                    © 2026 SerenaMente - Nerea Cañamares. Todos los derechos reservados.
+                </p>
+                <p class="text-xs text-stone-400 mt-2">Col. Psicólogos Madrid M-XXXXX</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <!-- COMENTADO: Script de scroll-video para recuperar funcionalidad de scroll en el futuro -->
+    <!-- <script src="js/scroll-video-gsap.js"></script> -->
+
+    <!-- Script simple para ocultar loading overlay cuando el video esté listo -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('hero-video');
+            const loadingOverlay = document.getElementById('video-loading');
+            const heroText = document.getElementById('hero-text');
+
+            // Ocultar loading cuando el video esté listo
+            video.addEventListener('loadeddata', function() {
+                if (loadingOverlay) {
+                    loadingOverlay.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingOverlay.style.display = 'none';
+                    }, 500);
+                }
+            });
+
+            // Fallback: ocultar después de 3 segundos si no se carga
+            setTimeout(() => {
+                if (loadingOverlay && loadingOverlay.style.display !== 'none') {
+                    loadingOverlay.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingOverlay.style.display = 'none';
+                    }, 500);
+                }
+            }, 3000);
+
+            // ============================================
+            // ANIMACIÓN DE COLOR DEL TEXTO SEGÚN PROGRESO DEL VIDEO
+            // ============================================
+
+            // Obtener las líneas de texto individualmente
+            const textLines = heroText.querySelectorAll('h1 span');
+            const subtitle = heroText.querySelector('p');
+
+            // Sincronizar color del texto con el progreso del video
+            video.addEventListener('timeupdate', function() {
+                if (!video.duration) return;
+
+                // Calcular progreso del video (0 a 1)
+                const progress = video.currentTime / video.duration;
+
+                // Definir puntos de cambio de color (comenzar antes, en 30%)
+                // 0-30%: fondo oscuro → texto blanco
+                // 30-80%: transición gradual suave
+                // 80-100%: texto oscuro completamente
+
+                let textColor, accentColor;
+
+                if (progress < 0.3) {
+                    // Primera parte: fondo oscuro, mantener texto blanco
+                    textColor = 'rgb(255, 255, 255)';
+                    accentColor = 'rgb(197, 157, 130)'; // secondary original
+                } else if (progress >= 0.3 && progress <= 0.8) {
+                    // Transición suave en la parte media (30% a 80%)
+                    // Interpolar progresivamente
+                    const localProgress = (progress - 0.3) / 0.5; // 0-1 en el rango 30%-80%
+
+                    // Usar easing suave (ease-in-out)
+                    const easedProgress = localProgress < 0.5
+                        ? 2 * localProgress * localProgress
+                        : 1 - Math.pow(-2 * localProgress + 2, 2) / 2;
+
+                    // Blanco (255,255,255) → Gris oscuro (74,74,74)
+                    const r = Math.round(255 - (255 - 74) * easedProgress);
+                    const g = Math.round(255 - (255 - 74) * easedProgress);
+                    const b = Math.round(255 - (255 - 74) * easedProgress);
+                    textColor = `rgb(${r}, ${g}, ${b})`;
+
+                    // Secondary (197,157,130) → Primary oscuro (107,138,116)
+                    const ar = Math.round(197 - (197 - 107) * easedProgress);
+                    const ag = Math.round(157 - (157 - 138) * easedProgress);
+                    const ab = Math.round(130 - (130 - 116) * easedProgress);
+                    accentColor = `rgb(${ar}, ${ag}, ${ab})`;
+                } else {
+                    // Final del video (80%-100%): texto oscuro completo
+                    textColor = 'rgb(74, 74, 74)';
+                    accentColor = 'rgb(107, 138, 116)'; // primary oscuro
+                }
+
+                // Aplicar colores con transición CSS suave
+                if (textLines.length >= 1) {
+                    textLines[0].style.transition = 'color 0.3s ease-out';
+                    textLines[0].style.color = textColor;
+                }
+                if (textLines.length >= 2) {
+                    textLines[1].style.transition = 'color 0.3s ease-out';
+                    textLines[1].style.color = textColor;
+                }
+                if (textLines.length >= 3) {
+                    textLines[2].style.transition = 'color 0.3s ease-out';
+                    textLines[2].style.color = accentColor;
+                }
+
+                // Aplicar color al subtítulo
+                if (subtitle) {
+                    subtitle.style.transition = 'color 0.3s ease-out';
+                    subtitle.style.color = textColor;
+                }
+            });
+        });
+    </script>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

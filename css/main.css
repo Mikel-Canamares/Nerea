@@ -1,0 +1,493 @@
+/**
+ * main.css - Estilos compartidos del sistema de diseño SerenaMente
+ *
+ * Contiene:
+ * - Variables CSS (design tokens)
+ * - Estilos del video hero
+ * - Animaciones personalizadas
+ * - Utilidades y componentes reutilizables
+ * - Customización de scrollbar
+ */
+
+/* ============================================
+   VARIABLES CSS (Design Tokens)
+   ============================================ */
+
+:root {
+  /* Colores principales */
+  --color-primary: #7A9A85;       /* Sage Green - Calming */
+  --color-secondary: #C59D82;     /* Earthy Nude - Warm */
+  --color-tertiary: #E8E4DE;      /* Warm Stone - Soft */
+
+  /* Backgrounds */
+  --bg-light: #FDFCF8;           /* Warm Off-White */
+  --bg-dark: #1F1E1B;            /* Warm Charcoal */
+  --surface-light: #FFFFFF;      /* Pure White */
+  --surface-dark: #2A2826;       /* Deep Gray */
+
+  /* Text colors */
+  --text-main-light: #4A4A4A;    /* Warm Gray */
+  --text-main-dark: #E5E5E5;     /* Off-White */
+
+  /* Warm grays */
+  --warm-gray: #F5F2EF;
+
+  /* Typography */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;    /* 4px */
+  --spacing-sm: 0.5rem;     /* 8px */
+  --spacing-md: 1rem;       /* 16px */
+  --spacing-lg: 1.5rem;     /* 24px */
+  --spacing-xl: 2rem;       /* 32px */
+  --spacing-2xl: 3rem;      /* 48px */
+
+  /* Border radius */
+  --radius-sm: 0.5rem;      /* 8px */
+  --radius-md: 1rem;        /* 16px */
+  --radius-lg: 1.5rem;      /* 24px */
+  --radius-xl: 2rem;        /* 32px */
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Animation duration (puede ser modificado por prefers-reduced-motion) */
+  --animation-duration: 300ms;
+}
+
+/* ============================================
+   VIDEO HERO STYLES (AUTOPLAY - sin scroll)
+   ============================================ */
+
+/* Sección del video hero - altura automática ajustada al contenido */
+#video-hero {
+  height: auto !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Contenedor del video con aspect ratio 16:9 */
+#video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+/* Video element con position absolute dentro del container */
+#scroll-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+/* Optimización GPU para elementos animados */
+#scroll-video,
+#video-container,
+#hero-text,
+#video-loading {
+  will-change: opacity, transform;
+  transform: translateZ(0); /* Force GPU acceleration */
+}
+
+/* Loading overlay */
+#video-loading {
+  transition: opacity var(--transition-slow);
+}
+
+/* Hero text y scroll indicator */
+#hero-text,
+#scroll-indicator {
+  transition: opacity var(--transition-normal);
+}
+
+/* Mobile: ajustes responsive */
+@media (max-width: 768px) {
+  #video-hero {
+    height: auto !important;
+  }
+
+  #hero-text h1 {
+    font-size: 2.5rem; /* Texto más pequeño */
+  }
+
+  #hero-text p {
+    font-size: 1.125rem;
+  }
+}
+
+/* ============================================
+   REVEAL ON SCROLL ANIMATIONS
+   ============================================ */
+
+/* Estado inicial: oculto */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Estado visible: animado */
+.reveal-on-scroll.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   ANIMACIONES KEYFRAMES
+   ============================================ */
+
+/* Fade in up animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0; /* Inicial oculto */
+}
+
+/* Float animation (para elementos decorativos) */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse slow animation */
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse-slow {
+  animation: pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-secondary) transparent;
+}
+
+/* ============================================
+   NAVIGATION STYLES
+   ============================================ */
+
+/* Navbar con backdrop blur */
+nav {
+  transition: background-color var(--transition-normal),
+              backdrop-filter var(--transition-normal);
+}
+
+/* Estado scrolled (más sólido) */
+nav.scrolled {
+  background-color: rgba(253, 252, 248, 0.95) !important;
+  backdrop-filter: blur(20px);
+}
+
+.dark nav.scrolled {
+  background-color: rgba(31, 30, 27, 0.95) !important;
+}
+
+/* Nav links */
+.nav-link {
+  position: relative;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #78716c; /* stone-500 */
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+}
+
+/* Underline effect on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width var(--transition-normal);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  background-color: #6b8a74; /* Darker shade */
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  transition: all var(--transition-normal);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   CARD STYLES
+   ============================================ */
+
+.card {
+  background: var(--surface-light);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #e7e5e4; /* stone-200 */
+  transition: all var(--transition-normal);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+}
+
+.dark .card {
+  background: var(--surface-dark);
+  border-color: #44403c; /* stone-700 */
+}
+
+/* ============================================
+   DETAILS/ACCORDION STYLES
+   ============================================ */
+
+details {
+  border-bottom: 1px solid #e7e5e4;
+  padding: var(--spacing-lg) 0;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.125rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+details summary:hover {
+  background-color: var(--warm-gray);
+}
+
+/* Remove default marker */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Custom expand icon */
+details summary::after {
+  content: 'expand_more';
+  font-family: 'Material Icons Outlined';
+  font-size: 1.5rem;
+  transition: transform var(--transition-normal);
+}
+
+details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* Details content */
+details div {
+  padding: var(--spacing-lg) var(--spacing-md);
+  border-left: 4px solid rgba(122, 154, 133, 0.3); /* primary/30 */
+  margin-left: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Aspect ratio utilities (si no usa Tailwind moderno) */
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+/* ============================================
+   ACCESSIBILITY: PREFERS REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Ocultar video y usar fallback estático */
+  #video-hero {
+    height: auto !important;
+  }
+
+  #scroll-video {
+    display: none;
+  }
+
+  .static-hero-fallback {
+    display: block;
+  }
+
+  .float,
+  .pulse-slow {
+    animation: none !important;
+  }
+}
+
+/* ============================================
+   DARK MODE OVERRIDES
+   ============================================ */
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: var(--bg-dark);
+  color: var(--text-main-dark);
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  #video-hero,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+}
