@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios y Especialidades | SerenaMente</title>
+    <meta name="description" content="Especialidades en ansiedad, autoestima, gestión emocional y crecimiento personal. Terapia integrativa online y presencial.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#7A9A85",
+                        secondary: "#C59D82",
+                        tertiary: "#E8E4DE",
+                        "background-light": "#FDFCF8",
+                        "background-dark": "#1F1E1B",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#2A2826",
+                        "text-main-light": "#4A4A4A",
+                        "text-main-dark": "#E5E5E5",
+                    },
+                    fontFamily: {
+                        display: ["'Playfair Display'", "serif"],
+                        body: ["'Lato'", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark font-body antialiased">
+
+    <!-- NAVIGATION (Reutilizada) -->
+    <nav id="main-nav" class="fixed w-full z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-stone-200/50 dark:border-stone-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <span class="material-icons-outlined text-primary text-4xl group-hover:rotate-12 transition-transform duration-500">spa</span>
+                    <div class="flex flex-col">
+                        <span class="font-display text-2xl font-semibold text-secondary">SerenaMente</span>
+                        <span class="text-xs tracking-widest text-stone-500 uppercase">Psicología Integrativa</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link">INICIO</a>
+                    <a href="servicios.html" class="nav-link text-primary font-semibold" aria-current="page">SERVICIOS</a>
+                    <a href="sobre-mi.html" class="nav-link">SOBRE MÍ</a>
+                    <a href="tarifas.html" class="nav-link">TARIFAS</a>
+                    <a href="index.html#contacto" class="nav-link">CONTACTO</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Abrir menú">
+                    <span class="material-icons-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-surface-dark border-t">
+            <div class="px-4 py-6 space-y-4">
+                <a href="index.html" class="block py-2 hover:text-primary">INICIO</a>
+                <a href="servicios.html" class="block py-2 text-primary font-semibold">SERVICIOS</a>
+                <a href="sobre-mi.html" class="block py-2 hover:text-primary">SOBRE MÍ</a>
+                <a href="tarifas.html" class="block py-2 hover:text-primary">TARIFAS</a>
+                <a href="index.html#contacto" class="block py-2 hover:text-primary">CONTACTO</a>
+                <a href="tarifas.html" class="block w-full text-center px-6 py-3 bg-primary text-white rounded-full mt-4">Reservar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-40 pb-20 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full -z-10 opacity-40 pointer-events-none">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary rounded-full mix-blend-multiply blur-3xl animate-float opacity-20"></div>
+            <div class="absolute bottom-0 left-20 w-[400px] h-[400px] bg-secondary rounded-full mix-blend-multiply blur-3xl animate-float opacity-20" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <span class="text-secondary font-bold tracking-widest text-sm uppercase mb-6 block">Mis Áreas de Intervención</span>
+            <h1 class="font-display text-4xl md:text-6xl text-stone-800 dark:text-stone-100 mb-8">
+                Un espacio para <span class="italic text-primary">sanar</span> y <span class="italic text-secondary">crecer</span>
+            </h1>
+            <p class="text-lg md:text-xl text-stone-600 dark:text-stone-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Cada persona es un universo único. Mi abordaje terapéutico se adapta a tus necesidades específicas, combinando la psicología basada en la evidencia con la calidez humana.
+            </p>
+            <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+        </div>
+    </section>
+
+    <!-- ESPECIALIDAD 1: ANSIEDAD -->
+    <section id="ansiedad" class="py-6 md:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="group bg-white dark:bg-surface-dark rounded-[2.5rem] p-8 md:p-16 shadow-sm border border-stone-100 dark:border-stone-800 reveal-on-scroll mb-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-primary/10 transition-all duration-700"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row gap-12 items-start">
+                    <div class="w-full md:w-1/3 flex flex-col items-center md:items-start text-center md:text-left">
+                        <div class="w-20 h-20 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 transition-transform duration-500">
+                            <span class="material-icons-outlined text-4xl">waves</span>
+                        </div>
+                        <h2 class="font-display text-3xl md:text-4xl text-stone-800 dark:text-white mb-4">Ansiedad y Estrés</h2>
+                        <p class="text-stone-500 italic font-display">"Del miedo a la calma interior"</p>
+                    </div>
+
+                    <div class="w-full md:w-2/3">
+                        <p class="text-stone-600 dark:text-stone-300 text-lg leading-relaxed mb-8">
+                            La ansiedad no es tu enemiga, es una señal de que algo en tu vida necesita atención. En terapia, no solo buscamos reducir los síntomas, sino entender su origen. Trabajaremos para identificar tus desencadenantes, regular tu sistema nervioso y transformar esa energía desbordante en paz mental.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Ataques de pánico y agorafobia</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Ansiedad generalizada y social</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Pensamientos intrusivos</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Gestión del estrés laboral</span>
+                            </div>
+                        </div>
+
+                        <blockquote class="border-l-4 border-primary/30 pl-6 italic text-stone-600 dark:text-stone-400">
+                            "Gracias a Nerea he aprendido a identificar cuándo la ansiedad está llegando y cómo pararla antes de que se desborde. Ahora tengo herramientas que antes no tenía."
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESPECIALIDAD 2: AUTOESTIMA -->
+    <section id="autoestima" class="py-6 md:py-12 bg-tertiary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="group bg-white dark:bg-surface-dark rounded-[2.5rem] p-8 md:p-16 shadow-sm border border-stone-100 dark:border-stone-800 reveal-on-scroll mb-12 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-secondary/5 rounded-full blur-3xl -ml-16 -mt-16 group-hover:bg-secondary/10 transition-all duration-700"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row-reverse gap-12 items-start">
+                    <div class="w-full md:w-1/3 flex flex-col items-center md:items-start text-center md:text-left">
+                        <div class="w-20 h-20 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 transition-transform duration-500">
+                            <span class="material-icons-outlined text-4xl">favorite_border</span>
+                        </div>
+                        <h2 class="font-display text-3xl md:text-4xl text-stone-800 dark:text-white mb-4">Autoestima</h2>
+                        <p class="text-stone-500 italic font-display">"Reencontrarte contigo misma"</p>
+                    </div>
+
+                    <div class="w-full md:w-2/3">
+                        <p class="text-stone-600 dark:text-stone-300 text-lg leading-relaxed mb-8">
+                            La autoestima no es arrogancia, es respeto hacia una misma. Trabajaremos en reconocer tu valor intrínseco, desafiar la autocrítica destructiva y construir una relación sana contigo. Porque mereces tratarte con la misma compasión que ofreces a los demás.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Inseguridad y autocrítica excesiva</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Miedo al rechazo</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Dificultad para poner límites</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Dependencia emocional</span>
+                            </div>
+                        </div>
+
+                        <blockquote class="border-l-4 border-secondary/30 pl-6 italic text-stone-600 dark:text-stone-400">
+                            "He aprendido a valorarme como merezco y a poner límites sin sentirme culpable. Por primera vez en mucho tiempo, me siento bien conmigo misma."
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESPECIALIDAD 3: GESTIÓN EMOCIONAL -->
+    <section id="gestion-emocional" class="py-6 md:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="group bg-white dark:bg-surface-dark rounded-[2.5rem] p-8 md:p-16 shadow-sm border border-stone-100 dark:border-stone-800 reveal-on-scroll mb-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-primary/10 transition-all duration-700"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row gap-12 items-start">
+                    <div class="w-full md:w-1/3 flex flex-col items-center md:items-start text-center md:text-left">
+                        <div class="w-20 h-20 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 transition-transform duration-500">
+                            <span class="material-icons-outlined text-4xl">cloud_queue</span>
+                        </div>
+                        <h2 class="font-display text-3xl md:text-4xl text-stone-800 dark:text-white mb-4">Gestión Emocional</h2>
+                        <p class="text-stone-500 italic font-display">"Tus emociones, tus aliadas"</p>
+                    </div>
+
+                    <div class="w-full md:w-2/3">
+                        <p class="text-stone-600 dark:text-stone-300 text-lg leading-relaxed mb-8">
+                            Las emociones no son el problema, sino cómo las gestionamos. Aprenderás a identificarlas, comprenderlas y regularlas de forma saludable. Porque sentir es humano, pero saber qué hacer con lo que sientes es una habilidad que se puede entrenar.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Regulación emocional</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Tristeza y apatía</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Gestión de la ira</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Inteligencia emocional</span>
+                            </div>
+                        </div>
+
+                        <blockquote class="border-l-4 border-primary/30 pl-6 italic text-stone-600 dark:text-stone-400">
+                            "He podido gestionar emociones que tenía bloqueadas desde hace años. Ahora entiendo lo que siento y sé cómo canalizarlo."
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESPECIALIDAD 4: CRECIMIENTO PERSONAL -->
+    <section id="crecimiento" class="py-6 md:py-12 bg-tertiary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="group bg-white dark:bg-surface-dark rounded-[2.5rem] p-8 md:p-16 shadow-sm border border-stone-100 dark:border-stone-800 reveal-on-scroll mb-12 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-secondary/5 rounded-full blur-3xl -ml-16 -mt-16 group-hover:bg-secondary/10 transition-all duration-700"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row-reverse gap-12 items-start">
+                    <div class="w-full md:w-1/3 flex flex-col items-center md:items-start text-center md:text-left">
+                        <div class="w-20 h-20 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 transition-transform duration-500">
+                            <span class="material-icons-outlined text-4xl">spa</span>
+                        </div>
+                        <h2 class="font-display text-3xl md:text-4xl text-stone-800 dark:text-white mb-4">Crecimiento Personal</h2>
+                        <p class="text-stone-500 italic font-display">"Desbloquea tu potencial"</p>
+                    </div>
+
+                    <div class="w-full md:w-2/3">
+                        <p class="text-stone-600 dark:text-stone-300 text-lg leading-relaxed mb-8">
+                            El crecimiento personal es un viaje continuo de autodescubrimiento y evolución. Te acompañaré en el proceso de conectar con tus valores, definir tus objetivos vitales y superar los bloqueos que te impiden avanzar hacia la vida que realmente deseas vivir.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Autoconocimiento profundo</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Definición de objetivos vitales</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Superación de bloqueos</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary mt-1">check_circle</span>
+                                <span class="text-stone-600 dark:text-stone-400">Desarrollo de resiliencia</span>
+                            </div>
+                        </div>
+
+                        <blockquote class="border-l-4 border-secondary/30 pl-6 italic text-stone-600 dark:text-stone-400">
+                            "El proceso con Nerea me ha ayudado a clarificar lo que realmente quiero en la vida y a dar pasos concretos para conseguirlo."
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODALIDADES DE TERAPIA -->
+    <section class="py-24 bg-background-light dark:bg-background-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="font-display text-3xl md:text-5xl text-stone-800 dark:text-stone-100 mb-6">Modalidades de Terapia</h2>
+                <p class="text-stone-600 dark:text-stone-400 max-w-2xl mx-auto text-lg">
+                    Elige la modalidad que mejor se adapte a tu estilo de vida
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Online -->
+                <div class="card bg-white dark:bg-surface-dark p-10 rounded-2xl reveal-on-scroll">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <span class="material-icons-outlined text-3xl text-primary">videocam</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-stone-800 dark:text-white mb-4">Terapia Online</h3>
+                    <p class="text-stone-600 dark:text-stone-400 mb-6 leading-relaxed">
+                        Sesiones por videollamada desde la comodidad de tu hogar. Igual de efectiva que la terapia presencial, con mayor flexibilidad horaria.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2">
+                            <span class="material-icons-outlined text-primary text-sm mt-1">check</span>
+                            <span class="text-sm text-stone-600 dark:text-stone-400">Comodidad total</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="material-icons-outlined text-primary text-sm mt-1">check</span>
+                            <span class="text-sm text-stone-600 dark:text-stone-400">Ahorro de desplazamientos</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="material-icons-outlined text-primary text-sm mt-1">check</span>
+                            <span class="text-sm text-stone-600 dark:text-stone-400">Flexibilidad horaria</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Presencial -->
+                <div class="card bg-white dark:bg-surface-dark p-10 rounded-2xl reveal-on-scroll">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-6">
+                        <span class="material-icons-outlined text-3xl text-secondary">place</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-stone-800 dark:text-white mb-4">Terapia Presencial</h3>
+                    <p class="text-stone-600 dark:text-stone-400 mb-6 leading-relaxed">
+                        Sesiones en consulta en Madrid. Un espacio seguro, acogedor y diseñado para tu bienestar emocional.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2">
+                            <span class="material-icons-outlined text-secondary text-sm mt-1">check</span>
+                            <span class="text-sm text-stone-600 dark:text-stone-400">Conexión cara a cara</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="material-icons-outlined text-secondary text-sm mt-1">check</span>
+                            <span class="text-sm text-stone-600 dark:text-stone-400">Espacio confidencial</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="material-icons-outlined text-secondary text-sm mt-1">check</span>
+                            <span class="text-sm text-stone-600 dark:text-stone-400">Entorno terapéutico</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-24 bg-gradient-to-br from-primary/20 to-secondary/20">
+        <div class="max-w-4xl mx-auto px-4 text-center reveal-on-scroll">
+            <h2 class="font-display text-4xl md:text-5xl text-stone-800 dark:text-stone-100 mb-6">
+                ¿Preparada para empezar?
+            </h2>
+            <p class="text-xl text-stone-600 dark:text-stone-400 mb-10">
+                Reserva tu primera sesión y da el primer paso hacia el bienestar que mereces.
+            </p>
+            <a href="tarifas.html" class="btn-primary inline-flex items-center text-lg px-10 py-4 shadow-xl">
+                Ver tarifas y reservar
+                <span class="material-icons-outlined ml-2">arrow_forward</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER (igual que index.html) -->
+    <footer id="contacto" class="bg-surface-light dark:bg-stone-900 border-t border-stone-100 dark:border-stone-800 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="material-icons-outlined text-primary text-3xl">spa</span>
+                        <span class="font-display text-2xl font-bold text-stone-800 dark:text-stone-200">SerenaMente</span>
+                    </div>
+                    <p class="text-stone-600 dark:text-stone-400 text-sm mb-6">
+                        Psicología integrativa para volver a conectar con tu esencia.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-tertiary/30 flex items-center justify-center hover:bg-primary hover:text-white transition-all" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-tertiary/30 flex items-center justify-center hover:bg-primary hover:text-white transition-all" aria-label="LinkedIn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-primary mb-6 uppercase text-sm">Mapa del Sitio</h4>
+                    <ul class="space-y-3 text-sm text-stone-600 dark:text-stone-400">
+                        <li><a href="index.html" class="hover:text-primary">Inicio</a></li>
+                        <li><a href="servicios.html" class="hover:text-primary">Servicios</a></li>
+                        <li><a href="sobre-mi.html" class="hover:text-primary">Sobre Mí</a></li>
+                        <li><a href="tarifas.html" class="hover:text-primary">Tarifas</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-primary mb-6 uppercase text-sm">Legal</h4>
+                    <ul class="space-y-3 text-sm text-stone-600 dark:text-stone-400">
+                        <li><a href="#" class="hover:text-primary">Aviso Legal</a></li>
+                        <li><a href="#" class="hover:text-primary">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-primary">Política de Cookies</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-primary mb-6 uppercase text-sm">Contacto</h4>
+                    <ul class="space-y-4 text-sm text-stone-600 dark:text-stone-400">
+                        <li>
+                            <a href="mailto:hola@serenamente.com" class="hover:text-primary">hola@serenamente.com</a>
+                        </li>
+                        <li>
+                            <a href="tel:+34600000000" class="hover:text-primary">+34 600 00 00 00</a>
+                        </li>
+                        <li>Madrid, España</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-stone-200 dark:border-stone-700 pt-8 text-center">
+                <p class="text-xs text-stone-500">© 2026 SerenaMente - Nerea Cañamares</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

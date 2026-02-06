@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | SerenaMente</title>
+    <meta name="description" content="Ponte en contacto conmigo para reservar tu sesión de psicología integrativa. Terapia online y presencial.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#7A9A85",
+                        secondary: "#C59D82",
+                        tertiary: "#E8E4DE",
+                        "background-light": "#FDFCF8",
+                        "background-dark": "#1F1E1B",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#2A2826",
+                    },
+                    fontFamily: {
+                        display: ["'Playfair Display'", "serif"],
+                        body: ["'Lato'", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark font-body antialiased">
+
+    <!-- NAVIGATION -->
+    <nav id="main-nav" class="fixed w-full z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-stone-200/50 dark:border-stone-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <span class="material-icons-outlined text-primary text-4xl group-hover:rotate-12 transition-transform duration-500">spa</span>
+                    <div class="flex flex-col">
+                        <span class="font-display text-2xl font-semibold text-secondary">SerenaMente</span>
+                        <span class="text-xs tracking-widest text-stone-500 uppercase">Psicología Integrativa</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link">INICIO</a>
+                    <a href="servicios.html" class="nav-link">SERVICIOS</a>
+                    <a href="sobre-mi.html" class="nav-link">SOBRE MÍ</a>
+                    <a href="tarifas.html" class="nav-link">TARIFAS</a>
+                    <a href="contacto.html" class="nav-link text-primary font-semibold" aria-current="page">CONTACTO</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Abrir menú">
+                    <span class="material-icons-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-surface-dark border-t">
+            <div class="px-4 py-6 space-y-4">
+                <a href="index.html" class="block py-2 hover:text-primary">INICIO</a>
+                <a href="servicios.html" class="block py-2 hover:text-primary">SERVICIOS</a>
+                <a href="sobre-mi.html" class="block py-2 hover:text-primary">SOBRE MÍ</a>
+                <a href="tarifas.html" class="block py-2 hover:text-primary">TARIFAS</a>
+                <a href="contacto.html" class="block py-2 text-primary font-semibold">CONTACTO</a>
+                <a href="tarifas.html" class="block w-full text-center px-6 py-3 bg-primary text-white rounded-full mt-4">Reservar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-40 pb-20 overflow-hidden">
+        <div class="absolute inset-0 -z-10 opacity-40">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full mix-blend-multiply blur-3xl animate-float opacity-20"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-secondary rounded-full mix-blend-multiply blur-3xl animate-float opacity-20" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <span class="text-secondary font-bold tracking-widest text-sm uppercase mb-6 block">Estoy Aquí Para Ti</span>
+            <h1 class="font-display text-4xl md:text-6xl text-stone-800 dark:text-stone-100 mb-8">
+                Reserva tu <span class="italic text-primary">Sesión</span>
+            </h1>
+            <p class="text-lg md:text-xl text-stone-600 dark:text-stone-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Rellena el formulario y me pondré en contacto contigo en menos de 24 horas para coordinar tu primera cita.
+            </p>
+            <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO/RESERVA -->
+    <section id="reservar" class="py-24 bg-white dark:bg-surface-dark">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <form id="contact-form" class="bg-background-light dark:bg-background-dark p-8 md:p-12 rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 reveal-on-scroll">
+                <!-- Nombre -->
+                <div class="mb-6">
+                    <label for="nombre" class="block text-sm font-semibold text-stone-700 dark:text-stone-300 mb-2">
+                        Nombre completo *
+                    </label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-surface-dark text-stone-800 dark:text-stone-200 focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                        placeholder="Tu nombre">
+                </div>
+
+                <!-- Email -->
+                <div class="mb-6">
+                    <label for="email" class="block text-sm font-semibold text-stone-700 dark:text-stone-300 mb-2">
+                        Correo electrónico *
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-surface-dark text-stone-800 dark:text-stone-200 focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                        placeholder="tu@email.com">
+                </div>
+
+                <!-- Teléfono -->
+                <div class="mb-6">
+                    <label for="telefono" class="block text-sm font-semibold text-stone-700 dark:text-stone-300 mb-2">
+                        Teléfono *
+                    </label>
+                    <input
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-surface-dark text-stone-800 dark:text-stone-200 focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                        placeholder="+34 600 000 000">
+                </div>
+
+                <!-- Tarifa -->
+                <div class="mb-6">
+                    <label for="tarifa" class="block text-sm font-semibold text-stone-700 dark:text-stone-300 mb-2">
+                        Tarifa de interés *
+                    </label>
+                    <select
+                        id="tarifa"
+                        name="tarifa"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-surface-dark text-stone-800 dark:text-stone-200 focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                        <option value="">Selecciona una opción</option>
+                        <option value="sesion-gratuita">Primera sesión informativa (20min gratis)</option>
+                        <option value="sesion-individual">Sesión individual (60€)</option>
+                        <option value="bono-4">Bono 4 sesiones (220€)</option>
+                        <option value="bono-8">Bono 8 sesiones (400€)</option>
+                    </select>
+                </div>
+
+                <!-- Modalidad -->
+                <div class="mb-6">
+                    <label for="modalidad" class="block text-sm font-semibold text-stone-700 dark:text-stone-300 mb-2">
+                        Modalidad preferida *
+                    </label>
+                    <select
+                        id="modalidad"
+                        name="modalidad"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-surface-dark text-stone-800 dark:text-stone-200 focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                        <option value="">Selecciona una opción</option>
+                        <option value="online">Online (videollamada)</option>
+                        <option value="presencial">Presencial (Madrid)</option>
+                        <option value="indistinto">Me es indistinto</option>
+                    </select>
+                </div>
+
+                <!-- Mensaje -->
+                <div class="mb-6">
+                    <label for="mensaje" class="block text-sm font-semibold text-stone-700 dark:text-stone-300 mb-2">
+                        Cuéntame brevemente (opcional)
+                    </label>
+                    <textarea
+                        id="mensaje"
+                        name="mensaje"
+                        rows="5"
+                        class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-surface-dark text-stone-800 dark:text-stone-200 focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none"
+                        placeholder="¿Qué te gustaría trabajar en terapia? ¿Tienes alguna preferencia de horario?"></textarea>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-2">
+                        Esta información es confidencial y me ayudará a preparar mejor nuestra primera sesión.
+                    </p>
+                </div>
+
+                <!-- Consentimiento -->
+                <div class="mb-8">
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input
+                            type="checkbox"
+                            id="privacidad"
+                            name="privacidad"
+                            required
+                            class="mt-1 w-5 h-5 text-primary bg-white dark:bg-surface-dark border-stone-300 dark:border-stone-600 rounded focus:ring-2 focus:ring-primary">
+                        <span class="text-sm text-stone-600 dark:text-stone-400">
+                            He leído y acepto la <a href="#" class="text-primary hover:underline">política de privacidad</a> y el tratamiento de mis datos personales. *
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    class="w-full btn-primary py-4 text-lg font-semibold shadow-lg hover:shadow-xl transition-all">
+                    <span class="material-icons-outlined mr-2">send</span>
+                    Enviar solicitud
+                </button>
+
+                <p class="text-center text-sm text-stone-500 dark:text-stone-400 mt-6">
+                    Te responderé en menos de 24 horas para coordinar tu cita
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacto" class="bg-surface-light dark:bg-stone-900 border-t border-stone-100 dark:border-stone-800 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="material-icons-outlined text-primary text-3xl">spa</span>
+                        <span class="font-display text-2xl font-bold text-stone-800 dark:text-stone-200">SerenaMente</span>
+                    </div>
+                    <p class="text-stone-600 dark:text-stone-400 text-sm mb-6">
+                        Psicología integrativa para volver a conectar con tu esencia.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-primary mb-6 uppercase text-sm">Mapa del Sitio</h4>
+                    <ul class="space-y-3 text-sm text-stone-600 dark:text-stone-400">
+                        <li><a href="index.html" class="hover:text-primary">Inicio</a></li>
+                        <li><a href="servicios.html" class="hover:text-primary">Servicios</a></li>
+                        <li><a href="sobre-mi.html" class="hover:text-primary">Sobre Mí</a></li>
+                        <li><a href="tarifas.html" class="hover:text-primary">Tarifas</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-primary mb-6 uppercase text-sm">Legal</h4>
+                    <ul class="space-y-3 text-sm text-stone-600 dark:text-stone-400">
+                        <li><a href="#" class="hover:text-primary">Aviso Legal</a></li>
+                        <li><a href="#" class="hover:text-primary">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-primary">Cookies</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-primary mb-6 uppercase text-sm">Contacto</h4>
+                    <ul class="space-y-4 text-sm text-stone-600 dark:text-stone-400">
+                        <li><a href="mailto:hola@serenamente.com" class="hover:text-primary">hola@serenamente.com</a></li>
+                        <li><a href="tel:+34600000000" class="hover:text-primary">+34 600 00 00 00</a></li>
+                        <li>Madrid, España</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-stone-200 dark:border-stone-700 pt-8 text-center">
+                <p class="text-xs text-stone-500">© 2026 SerenaMente - Nerea Cañamares</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/animations.js"></script>
+
+    <!-- Form handling -->
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Aquí conectarías con tu backend o servicio de email
+            // Por ejemplo: EmailJS, Formspree, o tu propio backend
+
+            alert('¡Gracias por tu solicitud! Me pondré en contacto contigo en menos de 24 horas.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
