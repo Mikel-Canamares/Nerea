@@ -86,6 +86,41 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/main.css">
 
+    <!-- FAQ Details/Summary styling -->
+    <style>
+        /* Estilizar la flecha nativa del navegador */
+        details summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Ocultar el marcador predeterminado para usar uno personalizado */
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details summary::marker {
+            display: none;
+        }
+
+        /* Crear flecha personalizada usando pseudo-elemento */
+        details summary::after {
+            content: '';
+            width: 0.6em;
+            height: 0.6em;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(45deg);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        /* Rotar la flecha cuando está abierto */
+        details[open] summary::after {
+            transform: rotate(-135deg);
+        }
+    </style>
+
     <!-- Preload video -->
     <link rel="preload" href="video/videoArreglado.mp4" as="video" type="video/mp4">
 </head>
@@ -112,10 +147,6 @@
                     <a href="sobre-mi.html" class="nav-link">SOBRE MÍ</a>
                     <a href="tarifas.html" class="nav-link">TARIFAS</a>
                     <a href="contacto.html" class="nav-link">CONTACTO</a>
-                    <a href="contacto.html" class="btn-primary">
-                        <span class="material-icons-outlined text-sm">calendar_today</span>
-                        Reservar mi cita
-                    </a>
                 </div>
 
                 <!-- Mobile Menu Button -->
@@ -133,9 +164,6 @@
                 <a href="sobre-mi.html" class="block py-2 text-stone-700 dark:text-stone-300 hover:text-primary">SOBRE MÍ</a>
                 <a href="tarifas.html" class="block py-2 text-stone-700 dark:text-stone-300 hover:text-primary">TARIFAS</a>
                 <a href="contacto.html" class="block py-2 text-stone-700 dark:text-stone-300 hover:text-primary">CONTACTO</a>
-                <a href="contacto.html" class="block w-full text-center px-6 py-3 bg-primary text-white rounded-full mt-4 hover:bg-primary/90 transition-colors">
-                    Reservar mi cita
-                </a>
             </div>
         </div>
     </nav>
@@ -458,55 +486,43 @@
                 </p>
             </div>
 
-            <div class="space-y-6 reveal-on-scroll">
+            <div class="space-y-4 reveal-on-scroll">
                 <!-- FAQ 1 -->
-                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
-                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
-                        <span>¿Cuánto dura cada sesión?</span>
-                        <span class="w-8 h-8 rounded-full bg-tertiary/30 flex items-center justify-center transition-transform duration-300 group-open:rotate-180 text-stone-600">
-                            <span class="material-icons-outlined">expand_more</span>
-                        </span>
+                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm hover:shadow-md border border-stone-100 dark:border-stone-800 overflow-hidden transition-all duration-300">
+                    <summary class="p-6 cursor-pointer hover:bg-tertiary/10 dark:hover:bg-stone-800/50 transition-colors duration-200 text-primary">
+                        <span class="font-display text-xl text-stone-800 dark:text-stone-200">¿Cuánto dura cada sesión?</span>
                     </summary>
-                    <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-primary/30">
+                    <div class="px-6 pb-6 text-stone-600 dark:text-stone-400 leading-relaxed border-l-4 border-primary/30 ml-6">
                         <p>Las sesiones tienen una duración aproximada de 55-60 minutos. Este tiempo está dedicado exclusivamente a ti, para trabajar en los objetivos que hayamos establecido y proporcionarte las herramientas necesarias.</p>
                     </div>
                 </details>
 
                 <!-- FAQ 2 -->
-                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
-                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
-                        <span>¿Es mejor la terapia online o presencial?</span>
-                        <span class="w-8 h-8 rounded-full bg-tertiary/30 flex items-center justify-center transition-transform duration-300 group-open:rotate-180 text-stone-600">
-                            <span class="material-icons-outlined">expand_more</span>
-                        </span>
+                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm hover:shadow-md border border-stone-100 dark:border-stone-800 overflow-hidden transition-all duration-300">
+                    <summary class="p-6 cursor-pointer hover:bg-tertiary/10 dark:hover:bg-stone-800/50 transition-colors duration-200 text-primary">
+                        <span class="font-display text-xl text-stone-800 dark:text-stone-200">¿Es mejor la terapia online o presencial?</span>
                     </summary>
-                    <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-primary/30">
+                    <div class="px-6 pb-6 text-stone-600 dark:text-stone-400 leading-relaxed border-l-4 border-primary/30 ml-6">
                         <p>Ambas modalidades son igual de efectivas. La elección depende de tus preferencias y circunstancias. La terapia online ofrece mayor flexibilidad de horarios y comodidad, mientras que la presencial permite un contacto más directo en consulta.</p>
                     </div>
                 </details>
 
                 <!-- FAQ 3 -->
-                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
-                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
-                        <span>¿Con qué frecuencia debo asistir?</span>
-                        <span class="w-8 h-8 rounded-full bg-tertiary/30 flex items-center justify-center transition-transform duration-300 group-open:rotate-180 text-stone-600">
-                            <span class="material-icons-outlined">expand_more</span>
-                        </span>
+                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm hover:shadow-md border border-stone-100 dark:border-stone-800 overflow-hidden transition-all duration-300">
+                    <summary class="p-6 cursor-pointer hover:bg-tertiary/10 dark:hover:bg-stone-800/50 transition-colors duration-200 text-primary">
+                        <span class="font-display text-xl text-stone-800 dark:text-stone-200">¿Con qué frecuencia debo asistir?</span>
                     </summary>
-                    <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-primary/30">
+                    <div class="px-6 pb-6 text-stone-600 dark:text-stone-400 leading-relaxed border-l-4 border-primary/30 ml-6">
                         <p>Generalmente, al inicio del proceso se recomienda una frecuencia semanal o quincenal para asentar las bases del trabajo terapéutico. A medida que avancemos y te sientas mejor, espaciaremos las sesiones.</p>
                     </div>
                 </details>
 
                 <!-- FAQ 4 -->
-                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
-                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
-                        <span>¿Cómo sé si necesito ir al psicólogo?</span>
-                        <span class="w-8 h-8 rounded-full bg-tertiary/30 flex items-center justify-center transition-transform duration-300 group-open:rotate-180 text-stone-600">
-                            <span class="material-icons-outlined">expand_more</span>
-                        </span>
+                <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm hover:shadow-md border border-stone-100 dark:border-stone-800 overflow-hidden transition-all duration-300">
+                    <summary class="p-6 cursor-pointer hover:bg-tertiary/10 dark:hover:bg-stone-800/50 transition-colors duration-200 text-primary">
+                        <span class="font-display text-xl text-stone-800 dark:text-stone-200">¿Cómo sé si necesito ir al psicólogo?</span>
                     </summary>
-                    <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-primary/30">
+                    <div class="px-6 pb-6 text-stone-600 dark:text-stone-400 leading-relaxed border-l-4 border-primary/30 ml-6">
                         <p>Si sientes que tus emociones te desbordan, que hay situaciones que se repiten y no sabes cómo gestionar, o simplemente quieres conocerte mejor y crecer personalmente, la terapia es para ti. No hace falta estar "mal" para querer estar mejor.</p>
                     </div>
                 </details>

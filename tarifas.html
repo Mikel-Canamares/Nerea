@@ -37,6 +37,41 @@
         };
     </script>
     <link rel="stylesheet" href="css/main.css">
+
+    <!-- FAQ Details/Summary styling -->
+    <style>
+        /* Estilizar la flecha nativa del navegador */
+        details summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Ocultar el marcador predeterminado para usar uno personalizado */
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details summary::marker {
+            display: none;
+        }
+
+        /* Crear flecha personalizada usando pseudo-elemento */
+        details summary::after {
+            content: '';
+            width: 0.6em;
+            height: 0.6em;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(45deg);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        /* Rotar la flecha cuando está abierto */
+        details[open] summary::after {
+            transform: rotate(-135deg);
+        }
+    </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark font-body antialiased">
 
@@ -58,10 +93,6 @@
                     <a href="sobre-mi.html" class="nav-link">SOBRE MÍ</a>
                     <a href="tarifas.html" class="nav-link text-primary font-semibold" aria-current="page">TARIFAS</a>
                     <a href="contacto.html" class="nav-link">CONTACTO</a>
-                    <a href="contacto.html" class="btn-primary">
-                        <span class="material-icons-outlined text-sm">calendar_today</span>
-                        Reservar mi cita
-                    </a>
                 </div>
 
                 <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Abrir menú">
@@ -387,9 +418,8 @@
 
             <div class="space-y-6">
                 <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
-                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
+                    <summary class="cursor-pointer hover:bg-tertiary/10 dark:hover:bg-stone-800/50 transition-colors duration-200 text-primary">
                         <span>¿Qué incluye el precio de la sesión?</span>
-                        <span class="material-icons-outlined transition-transform group-open:rotate-180">expand_more</span>
                     </summary>
                     <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-primary/30">
                         <p>El precio incluye 55-60 minutos de sesión individual, seguimiento personalizado, materiales terapéuticos si son necesarios, y disponibilidad vía email entre sesiones para consultas puntuales.</p>
@@ -397,9 +427,8 @@
                 </details>
 
                 <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
-                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
+                    <summary class="cursor-pointer hover:bg-tertiary/10 dark:hover:bg-stone-800/50 transition-colors duration-200 text-primary">
                         <span>¿Puedo cambiar de bono a sesiones individuales?</span>
-                        <span class="material-icons-outlined transition-transform group-open:rotate-180">expand_more</span>
                     </summary>
                     <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-secondary/30">
                         <p>Sí, si has comprado un bono y decides continuar con sesiones individuales, las sesiones restantes del bono se mantienen disponibles sin fecha de caducidad. Puedes alternar entre modalidades según tus necesidades.</p>
@@ -407,9 +436,8 @@
                 </details>
 
                 <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
-                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
+                    <summary class="cursor-pointer hover:bg-tertiary/10 dark:hover:bg-stone-800/50 transition-colors duration-200 text-primary">
                         <span>¿Los bonos tienen fecha de caducidad?</span>
-                        <span class="material-icons-outlined transition-transform group-open:rotate-180">expand_more</span>
                     </summary>
                     <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-primary/30">
                         <p>No. Los bonos no caducan. Puedes utilizarlos a tu ritmo, espaciando las sesiones según tus necesidades personales y disponibilidad.</p>
@@ -417,9 +445,8 @@
                 </details>
 
                 <details class="group bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-stone-100 dark:border-stone-800 p-6">
-                    <summary class="flex items-center justify-between gap-4 font-display text-xl text-stone-800 dark:text-stone-200 cursor-pointer">
+                    <summary class="cursor-pointer hover:bg-tertiary/10 dark:hover:bg-stone-800/50 transition-colors duration-200 text-primary">
                         <span>¿Aceptas seguros médicos?</span>
-                        <span class="material-icons-outlined transition-transform group-open:rotate-180">expand_more</span>
                     </summary>
                     <div class="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed pl-2 border-l-4 border-secondary/30">
                         <p>No trabajo directamente con aseguradoras, pero te proporciono factura oficial que puedes presentar en tu seguro privado para solicitar reembolso. Muchos seguros cubren parcialmente las sesiones de psicología sanitaria.</p>
